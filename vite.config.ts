@@ -7,8 +7,8 @@ import Components from 'unplugin-vue-components/vite'
 import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
 import AutoImport from 'unplugin-auto-import/vite'
 import Unocss from 'unocss/vite'
-import VueDevTools from 'vite-plugin-vue-devtools'
 import { VueRouterAutoImports } from 'unplugin-vue-router'
+import { templateCompilerOptions } from '@tresjs/core'
 
 export default defineConfig({
   resolve: {
@@ -29,7 +29,7 @@ export default defineConfig({
     Pages({ exclude: ['**/components/*.vue'], dts: 'src/types/typed-router.d.ts', routeBlockLang: 'yaml' }),
 
     // https://github.com/vitejs/vite-plugin-vue/tree/main/packages/plugin-vue
-    Vue(),
+    Vue({ ...templateCompilerOptions }),
 
     // https://github.com/JohnCampionJr/vite-plugin-vue-layouts
     Layouts(),
