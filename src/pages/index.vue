@@ -6,7 +6,7 @@ onMounted(() => {
 
   timeline.fromTo('.p', { strokeDasharray: 365, strokeDashoffset: 365 }, { strokeDashoffset: 0, duration: 4 })
 
-  timeline.to('.p', { fill: '#fff', duration: 2 })
+  timeline.to('.p', { fill: '#000', duration: 2 })
 })
 </script>
 
