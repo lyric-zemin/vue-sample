@@ -9,6 +9,15 @@ defineOptions({ name: 'DefaultLayout' })
         <component :is="Component" />
       </transition>
     </router-view>
+
+    <div text-center>
+      <router-link to="/">
+        index
+      </router-link>
+      <router-link to="/about">
+        about
+      </router-link>
+    </div>
   </main>
 </template>
 
