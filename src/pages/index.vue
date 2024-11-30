@@ -52,22 +52,84 @@ onMounted(() => {
       </div>
     </div>
   </div>
-  <div h-500vh />
+
+  <div my-4 flex-center flex-col space-y-4>
+    <VButton>Button</VButton>
+    <RainbowButton>Button</RainbowButton>
+
+    <button
+      bg="gradient-to-r clip-text"
+      rounded-3xl from-green-500 to-blue-500
+      text="transparent lg"
+      font="bold"
+      transition="all ease-linear"
+      p="2"
+      hover="bg-clip-border text-white"
+      active="from-green-600 to-blue-600"
+    >
+      Rainbow Text
+    </button>
+
+    <button
+      rounded
+      bg="transparent"
+      p="2"
+      class="rainbow-border"
+    >
+      Image Text
+    </button>
+
+    <button
+      rounded
+      class="move-border"
+    >
+      <div
+        size-full
+        rounded
+        bg-white
+        p="2"
+      >
+        Move Text
+      </div>
+    </button>
+  </div>
 </template>
 
 <style>
-.box {
-  width: 100px;
-  height: 100px;
-  border: 1px solid #ccc;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 24px;
+.rainbow-border {
+  border-width: 30px;
+
+  border-image-source: url('/border-diamonds.png');
+  border-image-slice: 30 30 30 30;
+  border-image-width: 20px;
+  /* border-image-outset: 10px; */
+  border-image-repeat: space;
+
+  transition: ease-out 100ms;
+}
+
+.rainbow-border:hover {
+  border-image-width: 10px;
+}
+
+.move-border {
+  border-width: 10px;
+  border-color: transparent;
+
+  background-image: repeating-linear-gradient(
+    45deg,
+    #3f87a6 0,
+    #ebf8e1 10px,
+    #f69d3c 20px
+  );
+  /* background-size: 20px 20px; */
+  background-origin: border-box;
+  background-position: 0;
+
+  transition: cubic-bezier(0.42, 0, 0, 2.32) 100ms;
+}
+
+.move-border:hover {
+  background-position: 20px;
 }
 </style>
-
-<route lang="yaml">
-meta:
-  layout: empty
-</route>
