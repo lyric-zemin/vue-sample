@@ -4,6 +4,6 @@
 
 <template>
   <div>
-    init
+    index
   </div>
 </template>

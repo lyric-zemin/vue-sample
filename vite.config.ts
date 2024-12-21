@@ -8,6 +8,7 @@ import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
 import AutoImport from 'unplugin-auto-import/vite'
 import Unocss from 'unocss/vite'
 import { VueRouterAutoImports } from 'unplugin-vue-router'
+import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
   resolve: {
@@ -44,5 +45,23 @@ export default defineConfig({
     // https://github.com/antfu/unocss
     // see unocss.config.ts for config
     Unocss(),
+
+    // https://vite-pwa-org-zh.netlify.app/
+    VitePWA({
+      manifest: {
+        name: 'pwa',
+        theme_color: '#fff',
+        icons: [
+          {
+            src: 'icon.png',
+            type: 'image/png',
+            sizes: '512x512',
+          },
+        ],
+      },
+      // injectRegister: false,
+      // minify: false,
+      // devOptions: { enabled: true },
+    }),
   ],
 })
