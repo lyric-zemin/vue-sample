@@ -3,7 +3,7 @@ defineOptions({ name: 'DefaultLayout' })
 </script>
 
 <template>
-  <main flex="~ col" mt-10vh h-screen overflow-hidden text-center>
+  <main flex="~ col" mt-10vh overflow-hidden text-center>
     <router-view v-slot="{ Component }">
       <transition name="main" mode="out-in" appear>
         <component :is="Component" />

@@ -48,6 +48,7 @@ export default defineConfig({
 
     // https://vite-pwa-org-zh.netlify.app/
     VitePWA({
+      includeAssets: ['favicon.svg'],
       manifest: {
         name: 'pwa',
         theme_color: '#fff',
@@ -59,9 +60,12 @@ export default defineConfig({
           },
         ],
       },
-      // injectRegister: false,
+      // registerType: 'autoUpdate',
       // minify: false,
       // devOptions: { enabled: true },
+
+      // 注销
+      selfDestroying: true,
     }),
   ],
 })
